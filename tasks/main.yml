@@ -11,6 +11,16 @@
     key: "{{ tailscale_repo_gpgkey }}"
   when:
     - ansible_facts['pkg_mgr'] in [ "yum", "dnf", "zypper", "dnf5" ]
+    - ansible_facts['distribution_major_version'] | int < 10
+
+# EL 10 has OpenPGP v6 keys in its rpm database, which make the gpg based rpm_key module fail.
+- name: Import Tailscale RPM key (EL 10)  # noqa command-instead-of-module
+  ansible.builtin.command:
+    cmd: "rpm --import {{ tailscale_repo_gpgkey }}"
+  changed_when: false
+  when:
+    - ansible_facts['pkg_mgr'] in [ "yum", "dnf", "zypper", "dnf5" ]
+    - ansible_facts['distribution_major_version'] | int >= 10
 
 - name: Add the Tailscale repository (yum/dnf)
   ansible.builtin.yum_repository:
