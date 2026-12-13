@@ -17,6 +17,7 @@ _tailscale_repo_baseurl:
   Fedora: "https://pkgs.tailscale.com/stable/{{ ansible_facts['distribution'] | lower }}/$basearch"
   Rocky: &tailscale_repo_baseurl_enterpriselinux "https://pkgs.tailscale.com/stable/centos/{{ ansible_facts['distribution_major_version'] }}/$basearch"
   openSUSE Leap: "https://pkgs.tailscale.com/stable/opensuse/leap/{{ ansible_facts['distribution_version'] }}/tailscale.repo"
+  openSUSE Tumbleweed: "https://pkgs.tailscale.com/stable/opensuse/tumbleweed/tailscale.repo"
   CentOS: *tailscale_repo_baseurl_enterpriselinux
   AlmaLinux: *tailscale_repo_baseurl_enterpriselinux
 tailscale_repo_baseurl: "{{ _tailscale_repo_baseurl[ansible_facts['distribution']] }}"
@@ -26,6 +27,7 @@ _tailscale_repo_gpgkey:
   Fedora: "https://pkgs.tailscale.com/stable/{{ ansible_facts['distribution'] | lower }}/repo.gpg"
   Rocky: &tailscale_repo_gpgkey_enterpriselinux "https://pkgs.tailscale.com/stable/centos/{{ ansible_facts['distribution_major_version'] }}/repo.gpg"
   openSUSE Leap: "https://pkgs.tailscale.com/stable/opensuse/leap/{{ ansible_facts['distribution_version'] }}/repo.gpg"
+  openSUSE Tumbleweed: "https://pkgs.tailscale.com/stable/opensuse/tumbleweed/repo.gpg"
   CentOS: *tailscale_repo_gpgkey_enterpriselinux
   AlmaLinux: *tailscale_repo_gpgkey_enterpriselinux
 tailscale_repo_gpgkey: "{{ _tailscale_repo_gpgkey[ansible_facts['distribution']] }}"
